@@ -1,37 +1,20 @@
-if Config == nil then
-    Config = {}
-end
-
-local function loadConfig()
-    local configFile = LoadResourceFile(GetCurrentResourceName(), "config.lua")
-    if configFile then
-        local chunk, err = load(configFile)
-        if chunk then
-            chunk()
-        else
-            print("Error loading config.lua: " .. err)
-        end
-    else
-        print("config.lua not found")
-    end
-end
-
-loadConfig()
-
 local showIds = Config.showIds
 
 RegisterNetEvent("idDisplay:updateAll", function(toggle)
     showIds = toggle
 end)
 
+local function toggleIds()
+    if Config.globalToggle then
+        TriggerServerEvent("idDisplay:toggle")
+    else
+        showIds = not showIds
+    end
+end
 
-RegisterCommand("ids", function()
-    TriggerServerEvent("idDisplay:toggle")
-end, false)
+RegisterCommand(Config.commands, toggleIds, false)
+RegisterKeyMapping(Config.commands, "Toggle Player IDs Display", "keyboard", Config.toggleKey)
 
-RegisterKeyMapping("ids", "Toggle Player IDs Display", "keyboard", Config.toggleKey)
-
--- Main thread
 CreateThread(function()
     while true do
         if showIds then
@@ -70,9 +53,12 @@ function DrawText3D(x, y, z, text, rgb)
     if onScreen then
         local px, py, pz = table.unpack(GetGameplayCamCoords())
         local dist = #(vector3(px, py, pz) - vector3(x, y, z))
+        if dist <= 0.01 then
+            dist = 0.01
+        end
         local scale = (1 / dist) * 1.5
 
-        SetTextScale(1 * scale, 1 * scale)
+        SetTextScale(scale, scale)
         SetTextFont(4)
         SetTextProportional(1)
         SetTextColour(rgb[1], rgb[2], rgb[3], 215)

@@ -37,6 +37,7 @@ Edit [`config.lua`](config.lua) to customize behavior:
 Config = {}
 
 Config.showIds = false                 -- Initial visibility state
+Config.globalToggle = false            -- false = per-player toggle, true = server-wide toggle
 Config.displayDistance = 20.0          -- Maximum display distance in meters
 Config.toggleKey = "F5"                -- Default keybind (rebindable via FiveM settings)
 Config.commands = "ids"                -- Chat command name (without leading slash)
@@ -47,6 +48,7 @@ Config.normalColor = {255, 255, 255}   -- RGB color while idle
 | Option | Type | Default | Description |
 | --- | --- | --- | --- |
 | `Config.showIds` | `boolean` | `false` | Whether overhead IDs are shown by default |
+| `Config.globalToggle` | `boolean` | `false` | When `false`, each player toggles IDs only for themselves; when `true`, toggling broadcasts server-wide |
 | `Config.displayDistance` | `number` | `20.0` | Maximum distance (meters) to render other players' IDs |
 | `Config.toggleKey` | `string` | `"F5"` | Default keyboard binding for toggling display |
 | `Config.commands` | `string` | `"ids"` | Chat command registered to toggle visibility |
@@ -60,7 +62,7 @@ Config.normalColor = {255, 255, 255}   -- RGB color while idle
 - Press **`F5`** (or your configured keybind) to toggle overhead IDs.
 - Type **`/ids`** in chat (or your configured `Config.commands` value).
 
-> **Note:** In the current implementation, toggling via the command or keybind broadcasts `idDisplay:updateAll` to all connected clients (`-1`), synchronizing the visibility state server-wide.
+> **Tip:** By default (`Config.globalToggle = false`), each player controls their own overhead ID visibility independently. Set `Config.globalToggle = true` if you want toggling to broadcast to all connected clients.
 
 ---
 
